@@ -1,0 +1,24 @@
+CREATE TABLE Player (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT,
+    color TEXT
+);
+
+-- insert/upsert
+insertPlayer:
+INSERT OR REPLACE INTO Player(
+    id, name, color
+) VALUES ?;
+
+
+-- list/get
+getPlayer:
+SELECT *
+FROM Player
+WHERE id = :playerId;
+
+
+-- delete
+deletePlayer:
+DELETE FROM Player
+WHERE id = :playerId;
